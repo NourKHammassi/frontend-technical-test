@@ -1,65 +1,44 @@
-import type { ReactElement } from 'react'
+import { useState } from 'react'
 import Head from 'next/head'
-import Image from 'next/image'
-import Logo from '../assets/lbc-logo.webp'
-import styles from '../styles/Home.module.css'
+import { ConversationList } from '../features/conversations/components/ConversationList'
 
-export default function Home(): ReactElement {
-  const year = new Date().getFullYear()
+export default function Home() {
+  const [selectedId, setSelectedId] = useState<number | null>(null)
 
   return (
-    <div className={styles.container}>
+    <>
       <Head>
-        <title>Frontend Technical test - Leboncoin</title>
-        <meta name="description" content="Frontend exercise for developpers who want to join us on leboncoin.fr" />
+        <title>Messagerie – leboncoin</title>
       </Head>
 
-      <main className={styles.main}>
-        <Image src={Logo} alt="Leboncoin Frontend Team" width={400} height={125} priority />
-        <h1 className={styles.title}>
-          Welcome !
-        </h1>
+      <div className="flex h-screen bg-white">
+        <aside
+          className={`flex w-full flex-col border-r border-gray-200 md:w-[340px] ${
+            selectedId !== null ? 'hidden md:flex' : 'flex'
+          }`}
+        >
+          <header className="border-b border-gray-200 p-4">
+            <h1 className="text-xl font-semibold text-gray-900">Messages</h1>
+          </header>
+          <div className="flex-1 overflow-y-auto">
+            <ConversationList selectedId={selectedId} onSelect={setSelectedId} />
+          </div>
+        </aside>
 
-        <p className={styles.description}>
-          This test is based on a <a title="Next.js documentation" href="https://nextjs.org/docs/getting-started" target="_blank" rel="noopener noreferrer">Next.js</a> application.<br />
-          Fork the repository and use the <code className={styles.code}>main</code> branch as your starting point.
-          <br /><br />
-
-          Get started by reading{' '}
-          <code className={styles.code}>README.md</code> and editing <code className={styles.code}>src/pages/index.js</code>
-          <br />
-          Once you are done, send the repository link to your HR contact.
-        </p>
-
-        <div className={styles.grid}>
-          <article className={styles.card}>
-            <h2>Design</h2>
-            <p>Feel free to create any design you want for this exercise. Let your creativity talks !</p>
-          </article>
-
-          <article className={styles.card}>
-            <h2>Libraries</h2>
-            <p>Feel free to use any library you want. Only Next.js / React are required.</p>
-          </article>
-
-          <article className={styles.card}>
-            <h2>API Server</h2>
-            <p>
-              Start the API server on port <code className={styles.code}>3005</code> by running<br /><code className={styles.code}>npm run start-server</code>.<br/>
-              Find the swagger definitions in <code className={styles.code}>docs/api-swagger.yml</code> or <a title="API Swagger documentation" href="https://leboncoin.tech/frontend-technical-test/" target="_blank" rel="noopener noreferrer">the online documentation</a>.
-            </p>
-          </article>
-
-          <article className={styles.card}>
-            <h2>Timing</h2>
-            <p>We recommend 4 hours for this test. You are free to spend more (or less) time, let us know how much time did you spend.</p>
-          </article>
-        </div>
-      </main>
-
-      <footer className={styles.footer}>
-        &copy; leboncoin - {year}
-      </footer>
-    </div>
+        <section
+          className={`flex-1 flex-col ${selectedId !== null ? 'flex' : 'hidden md:flex'}`}
+        >
+          {selectedId === null ? (
+            <div className="flex h-full items-center justify-center text-gray-400">
+              Sélectionnez une conversation
+            </div>
+          ) : (
+            <div className="flex h-full items-center justify-center text-gray-400">
+              Conversation {selectedId} (les messages arrivent bientôt)
+            </div>
+          )}
+        </section>
+      </div>
+    </>
   )
 }

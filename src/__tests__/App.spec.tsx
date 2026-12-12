@@ -1,11 +1,15 @@
-import { render, screen } from "@testing-library/react"
-import App from "../pages"
+import { render, screen } from '@testing-library/react'
+import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
+import App from '../pages'
 
-describe("App", () => {
-  it("should render correctly App", () => {
-    render(<App />)
-    expect(
-      screen.getByText(/Welcome/)
-    ).toBeInTheDocument()
+function renderWithClient(ui: React.ReactElement) {
+  const client = new QueryClient()
+  return render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>)
+}
+
+describe('App', () => {
+  it('renders the messages heading', () => {
+    renderWithClient(<App />)
+    expect(screen.getByText('Messages')).toBeInTheDocument()
   })
 })
