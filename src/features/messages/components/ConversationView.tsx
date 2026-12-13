@@ -1,6 +1,7 @@
 import { useConversation } from '../../conversations/hooks/useConversation'
 import { useLoggedUser } from '../../../shared/hooks/useLoggedUser'
 import { getOtherParticipant } from '../../../shared/utils/getOtherParticipant'
+import { formatLastMessageTime } from '../../../shared/utils/formatLastMessageTime'
 import { Avatar } from '../../../shared/components/Avatar'
 import { MessageList } from './MessageList'
 import { MessageComposer } from './MessageComposer'
@@ -27,12 +28,15 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
           type="button"
           onClick={onBack}
           className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-2xl text-gray-600 transition hover:bg-gray-100 md:hidden"
-          aria-label="Retour à la liste"
+          aria-label="Back to the list"
         >
           ←
         </button>
         <Avatar id={partner.id} nickname={partner.nickname} size="sm" />
-        <span className="font-medium text-gray-900">{partner.nickname}</span>
+        <span className="font-medium text-gray-900">{partner.nickname} - You</span>
+        <span className="ml-auto hidden text-sm text-gray-500 md:block">
+          Last message {formatLastMessageTime(conversation.lastMessageTimestamp)}
+        </span>
       </header>
 
       <MessageList conversationId={conversation.id} partnerNickname={partner.nickname} />
