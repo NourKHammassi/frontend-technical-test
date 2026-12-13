@@ -34,7 +34,7 @@ export function MessageBubble({ message, isMine, authorNickname, onRetry }: Mess
 
       {isFailed && (
         <span role="alert" className="mr-1 mt-1 text-xs text-red-500">
-          Échec de l'envoi.{' '}
+            Échec de l&apos;envoi.{' '}
             <button
             type="button"
             onClick={() => onRetry(message.id, message.body)}

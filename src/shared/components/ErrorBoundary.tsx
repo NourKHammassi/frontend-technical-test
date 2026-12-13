@@ -31,16 +31,16 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           <span className="animate-bounce text-6xl" role="img" aria-label="Oops">
             🙈
           </span>
-          <h1 className="text-2xl font-semibold text-gray-900">Oops, that's on us!</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">Oops, that&apos;s on us!</h1>
           <p className="max-w-sm text-gray-500">
-            Something went wrong on our end. It's not you, it's us — give it another try.
+            Something went wrong on our end. It&apos;s not you, it&apos;s us — give it another try.
           </p>
           <button
             type="button"
             onClick={this.handleReload}
             className="rounded-full bg-brand px-6 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-brand-dark hover:shadow-md active:scale-95"
           >
-            Let's try again
+           Let&apos;s try again
           </button>
         </div>
       )

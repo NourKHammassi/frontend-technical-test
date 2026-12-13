@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useMessages } from '../hooks/useMessages'
 import { useSendMessage } from '../hooks/useSendMessage'
 import { useLoggedUser } from '../../../shared/hooks/useLoggedUser'
@@ -17,9 +17,12 @@ export function MessageList({ conversationId, partnerNickname }: MessageListProp
   const { getPending } = usePendingMessages()
   const bottomRef = useRef<HTMLDivElement>(null)
 
-  const pendingMessages = getPending(conversationId)
-  const messages = serverMessages ? [...serverMessages, ...pendingMessages] : undefined
-
+ const pendingMessages = getPending(conversationId)
+  const messages = useMemo(
+    () => (serverMessages ? [...serverMessages, ...pendingMessages] : undefined),
+    [serverMessages, pendingMessages]
+  )
+  
   // Scroll to the latest message whenever the conversation's messages change
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
