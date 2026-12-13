@@ -54,8 +54,8 @@ export default function Home() {
         <title>Messagerie – leboncoin</title>
       </Head>
 
-      <div className="flex h-screen bg-white">
-        <aside
+      <main className="flex h-screen bg-white">
+                <aside
           className={`flex w-full flex-col border-r border-gray-200 md:w-[340px] ${
             selectedId !== null ? 'hidden md:flex' : 'flex'
           }`}
@@ -87,7 +87,7 @@ export default function Home() {
             </div>
           )}
         </section>
-      </div>
+      </main>
 
       {isModalOpen && (
         <NewConversationModal

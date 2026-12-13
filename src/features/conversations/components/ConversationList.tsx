@@ -15,7 +15,7 @@ export function ConversationList({ selectedId, onSelect }: ConversationListProps
     return <p className="p-4 text-gray-500">Chargement des conversations…</p>
   }
 
-  if (isError) {
+  if (isError && !conversations) {
     return (
       <div className="p-4">
         <p className="text-red-600">Impossible de charger les conversations.</p>

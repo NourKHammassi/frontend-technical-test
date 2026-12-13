@@ -49,7 +49,10 @@ export function MessageList({ conversationId, partnerNickname }: MessageListProp
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       {hasConnectionIssue && (
-        <div className="bg-amber-50 px-4 py-2 text-center text-sm text-amber-700">
+        <div
+          role="alert"
+          className="bg-amber-50 px-4 py-2 text-center text-sm text-amber-700"
+        >
           Connexion interrompue. Reconnexion en cours…
         </div>
       )}
