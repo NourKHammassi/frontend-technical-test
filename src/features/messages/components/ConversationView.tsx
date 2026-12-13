@@ -3,6 +3,7 @@ import { useLoggedUser } from '../../../shared/hooks/useLoggedUser'
 import { getOtherParticipant } from '../../../shared/utils/getOtherParticipant'
 import { Avatar } from '../../../shared/components/Avatar'
 import { MessageList } from './MessageList'
+import { MessageComposer } from './MessageComposer'
 
 interface ConversationViewProps {
   conversationId: number
@@ -35,6 +36,8 @@ export function ConversationView({ conversationId, onBack }: ConversationViewPro
       </header>
 
       <MessageList conversationId={conversation.id} partnerNickname={partner.nickname} />
+
+      <MessageComposer conversationId={conversation.id} />
     </div>
   )
 }

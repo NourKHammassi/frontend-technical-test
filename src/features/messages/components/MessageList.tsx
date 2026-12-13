@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useMessages } from '../hooks/useMessages'
+import { useSendMessage } from '../hooks/useSendMessage'
 import { useLoggedUser } from '../../../shared/hooks/useLoggedUser'
+import { usePendingMessages } from '../../../shared/context/PendingMessagesContext'
 import { MessageBubble } from './MessageBubble'
 
 interface MessageListProps {
@@ -10,44 +12,66 @@ interface MessageListProps {
 
 export function MessageList({ conversationId, partnerNickname }: MessageListProps) {
   const { id: loggedUserId } = useLoggedUser()
-  const { data: messages, isLoading, isError, refetch } = useMessages(conversationId)
+  const { data: serverMessages, isLoading, isError, refetch } = useMessages(conversationId)
+  const { retry } = useSendMessage(conversationId)
+  const { getPending } = usePendingMessages()
   const bottomRef = useRef<HTMLDivElement>(null)
 
-// Scroll to the latest message whenever the conversation's messages change
+  const pendingMessages = getPending(conversationId)
+  const messages = serverMessages ? [...serverMessages, ...pendingMessages] : undefined
+
+  // Scroll to the latest message whenever the conversation's messages change
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
 
   if (isLoading) {
-    return <p className="p-4 text-gray-500">Chargement des messages…</p>
+    return (
+      <div className="flex flex-1 items-center justify-center text-gray-500">
+        Chargement des messages…
+      </div>
+    )
   }
 
-  if (isError) {
+  if (isError && !serverMessages) {
     return (
-      <div className="p-4">
+      <div className="flex flex-1 flex-col items-center justify-center gap-2">
         <p className="text-red-600">Impossible de charger les messages.</p>
-        <button type="button" onClick={() => refetch()} className="mt-2 text-brand underline">
+        <button type="button" onClick={() => refetch()} className="text-brand underline">
           Réessayer
         </button>
       </div>
     )
   }
 
-  if (!messages || messages.length === 0) {
-    return <p className="p-4 text-gray-400">Aucun message. Démarrez la conversation !</p>
-  }
+  const hasConnectionIssue = isError && Boolean(serverMessages)
 
   return (
-    <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
-      {messages.map((message) => (
-        <MessageBubble
-          key={message.id}
-          message={message}
-          isMine={message.authorId === loggedUserId}
-          authorNickname={partnerNickname}
-        />
-      ))}
-      <div ref={bottomRef} />
+    <div className="flex flex-1 flex-col overflow-hidden">
+      {hasConnectionIssue && (
+        <div className="bg-amber-50 px-4 py-2 text-center text-sm text-amber-700">
+          Connexion interrompue. Reconnexion en cours…
+        </div>
+      )}
+
+      {!messages || messages.length === 0 ? (
+        <div className="flex flex-1 items-center justify-center text-gray-400">
+          Aucun message. Démarrez la conversation !
+        </div>
+      ) : (
+        <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
+          {messages.map((message) => (
+            <MessageBubble
+              key={message.id}
+              message={message}
+              isMine={message.authorId === loggedUserId}
+              authorNickname={partnerNickname}
+              onRetry={retry}
+            />
+          ))}
+          <div ref={bottomRef} />
+        </div>
+      )}
     </div>
   )
 }

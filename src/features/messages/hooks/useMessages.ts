@@ -6,5 +6,7 @@ export function useMessages(conversationId: number | null) {
     queryKey: ['messages', conversationId],
     queryFn: () => getMessages(conversationId as number),
     enabled: conversationId !== null,
+    staleTime: 0,
+    refetchInterval: 5000,
   })
 }
