@@ -1,6 +1,6 @@
 import { useConversations } from '../hooks/useConversations'
 import { useLoggedUser } from '../../../shared/hooks/useLoggedUser'
-import { ConversationItem } from './ConversationItem'
+import { VirtualizedConversations } from './VirtualizedConversations'
 
 interface ConversationListProps {
   selectedId: number | null
@@ -31,16 +31,10 @@ export function ConversationList({ selectedId, onSelect }: ConversationListProps
   }
 
   return (
-    <ul className="flex flex-col gap-2 p-4">
-      {conversations.map((conversation) => (
-        <li key={conversation.id}>
-          <ConversationItem
-            conversation={conversation}
-            isSelected={conversation.id === selectedId}
-            onSelect={onSelect}
-          />
-        </li>
-      ))}
-    </ul>
+    <VirtualizedConversations
+      conversations={conversations}
+      selectedId={selectedId}
+      onSelect={onSelect}
+    />
   )
 }

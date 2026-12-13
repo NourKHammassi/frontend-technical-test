@@ -55,7 +55,7 @@ export default function Home() {
       </Head>
 
       <main className="flex h-screen bg-white">
-                <aside
+        <aside
           className={`flex w-full flex-col border-r border-gray-200 md:w-[340px] ${
             selectedId !== null ? 'hidden md:flex' : 'flex'
           }`}
@@ -71,7 +71,7 @@ export default function Home() {
               +
             </button>
           </header>
-          <div className="flex-1 overflow-y-auto">
+          <div className="flex flex-1 flex-col overflow-hidden">
             <ConversationList selectedId={selectedId} onSelect={setSelectedId} />
           </div>
         </aside>

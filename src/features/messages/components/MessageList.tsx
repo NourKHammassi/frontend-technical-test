@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 import { useMessages } from '../hooks/useMessages'
 import { useSendMessage } from '../hooks/useSendMessage'
-import { useLoggedUser } from '../../../shared/hooks/useLoggedUser'
 import { usePendingMessages } from '../../../shared/context/PendingMessagesContext'
-import { MessageBubble } from './MessageBubble'
+import { VirtualizedMessages } from './VirtualizedMessages'
 
 interface MessageListProps {
   conversationId: number
@@ -11,22 +10,15 @@ interface MessageListProps {
 }
 
 export function MessageList({ conversationId, partnerNickname }: MessageListProps) {
-  const { id: loggedUserId } = useLoggedUser()
   const { data: serverMessages, isLoading, isError, refetch } = useMessages(conversationId)
   const { retry } = useSendMessage(conversationId)
   const { getPending } = usePendingMessages()
-  const bottomRef = useRef<HTMLDivElement>(null)
 
- const pendingMessages = getPending(conversationId)
+  const pendingMessages = getPending(conversationId)
   const messages = useMemo(
     () => (serverMessages ? [...serverMessages, ...pendingMessages] : undefined),
     [serverMessages, pendingMessages]
   )
-  
-  // Scroll to the latest message whenever the conversation's messages change
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages])
 
   if (isLoading) {
     return (
@@ -65,18 +57,11 @@ export function MessageList({ conversationId, partnerNickname }: MessageListProp
           Aucun message. Démarrez la conversation !
         </div>
       ) : (
-        <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
-          {messages.map((message) => (
-            <MessageBubble
-              key={message.id}
-              message={message}
-              isMine={message.authorId === loggedUserId}
-              authorNickname={partnerNickname}
-              onRetry={retry}
-            />
-          ))}
-          <div ref={bottomRef} />
-        </div>
+        <VirtualizedMessages
+          messages={messages}
+          partnerNickname={partnerNickname}
+          onRetry={retry}
+        />
       )}
     </div>
   )
