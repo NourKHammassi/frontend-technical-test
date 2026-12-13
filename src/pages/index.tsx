@@ -2,9 +2,51 @@ import { useState } from 'react'
 import Head from 'next/head'
 import { ConversationList } from '../features/conversations/components/ConversationList'
 import { ConversationView } from '../features/messages/components/ConversationView'
+import { NewConversationModal } from '../features/conversations/components/NewConversationModal'
+import { useConversations } from '../features/conversations/hooks/useConversations'
+import { useCreateConversation } from '../features/conversations/hooks/useCreateConversation'
+import { useUsers } from '../features/conversations/hooks/useUsers'
+import { useLoggedUser } from '../shared/hooks/useLoggedUser'
+import { getOtherParticipant } from '../shared/utils/getOtherParticipant'
+import type { User } from '../types/user'
 
 export default function Home() {
   const [selectedId, setSelectedId] = useState<number | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  const { id: loggedUserId } = useLoggedUser()
+  const { data: conversations } = useConversations(loggedUserId)
+  const { data: users } = useUsers()
+  const { mutate: createConversation, isPending: isCreating } = useCreateConversation()
+
+  const handleSelectUser = (recipient: User) => {
+    const existing = conversations?.find(
+      (conversation) => getOtherParticipant(conversation, loggedUserId).id === recipient.id
+    )
+
+    if (existing) {
+      setSelectedId(existing.id)
+      setIsModalOpen(false)
+      return
+    }
+
+    const me = users?.find((user) => user.id === loggedUserId)
+
+    createConversation(
+      {
+        senderId: loggedUserId,
+        senderNickname: me?.nickname ?? '',
+        recipientId: recipient.id,
+        recipientNickname: recipient.nickname,
+      },
+      {
+        onSuccess: ({ id }) => {
+          setSelectedId(id)
+          setIsModalOpen(false)
+        },
+      }
+    )
+  }
 
   return (
     <>
@@ -18,8 +60,16 @@ export default function Home() {
             selectedId !== null ? 'hidden md:flex' : 'flex'
           }`}
         >
-          <header className="flex h-[69px] items-center border-b border-gray-200 px-4">
+          <header className="flex h-[69px] items-center justify-between border-b border-gray-200 px-4">
             <h1 className="text-xl font-semibold text-gray-900">Messages</h1>
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(true)}
+              className="flex h-10 w-10 items-center justify-center rounded-full text-2xl text-brand transition hover:bg-gray-100"
+              aria-label="New message"
+            >
+              +
+            </button>
           </header>
           <div className="flex-1 overflow-y-auto">
             <ConversationList selectedId={selectedId} onSelect={setSelectedId} />
@@ -38,6 +88,14 @@ export default function Home() {
           )}
         </section>
       </div>
+
+      {isModalOpen && (
+        <NewConversationModal
+          onClose={() => setIsModalOpen(false)}
+          onSelectUser={handleSelectUser}
+          isCreating={isCreating}
+        />
+      )}
     </>
   )
 }
