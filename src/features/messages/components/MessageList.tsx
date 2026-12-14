@@ -23,7 +23,7 @@ export function MessageList({ conversationId, partnerNickname }: MessageListProp
   if (isLoading) {
     return (
       <div className="flex flex-1 items-center justify-center text-gray-500">
-        Chargement des messages…
+        Loading messages…
       </div>
     )
   }
@@ -31,9 +31,9 @@ export function MessageList({ conversationId, partnerNickname }: MessageListProp
   if (isError && !serverMessages) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-2">
-        <p className="text-red-600">Impossible de charger les messages.</p>
+        <p className="text-red-600">Unable to load messages.</p>
         <button type="button" onClick={() => refetch()} className="text-brand underline">
-          Réessayer
+          Retry
         </button>
       </div>
     )
@@ -48,13 +48,13 @@ export function MessageList({ conversationId, partnerNickname }: MessageListProp
           role="alert"
           className="bg-amber-50 px-4 py-2 text-center text-sm text-amber-700"
         >
-          Connexion interrompue. Reconnexion en cours…
+          Connection lost. Reconnecting…
         </div>
       )}
 
       {!messages || messages.length === 0 ? (
         <div className="flex flex-1 items-center justify-center text-gray-400">
-          Aucun message. Démarrez la conversation !
+          No messages yet. Start the conversation!
         </div>
       ) : (
         <VirtualizedMessages

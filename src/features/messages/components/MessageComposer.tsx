@@ -28,7 +28,8 @@ export function MessageComposer({ conversationId }: MessageComposerProps) {
         type="text"
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
-        placeholder="Écrivez un message…"
+        placeholder="Type a message…"
+        aria-label="Type a message"
         className="flex-1 rounded-full border border-gray-300 px-4 py-2 text-sm focus:border-brand focus:outline-none"
       />
       <button
@@ -36,7 +37,7 @@ export function MessageComposer({ conversationId }: MessageComposerProps) {
         disabled={!draft.trim()}
         className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-dark disabled:opacity-40"
       >
-        Envoyer
+        Send
       </button>
     </form>
   )

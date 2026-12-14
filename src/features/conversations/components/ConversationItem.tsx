@@ -15,7 +15,7 @@ export function ConversationItem({ conversation, isSelected, onSelect }: Convers
 
   // API timestamps are in seconds; JS Date expects milliseconds
   const lastMessageDate = new Date(conversation.lastMessageTimestamp * 1000)
-    .toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
+    .toLocaleDateString('en-US', { day: 'numeric', month: 'long' })
 
   return (
     <button

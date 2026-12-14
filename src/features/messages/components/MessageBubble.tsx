@@ -28,19 +28,19 @@ export function MessageBubble({ message, isMine, authorNickname, onRetry }: Mess
 
       {isSending && (
         <span role="status" className="mr-1 mt-1 text-xs text-gray-400">
-          Envoi…
+          Sending…
         </span>
       )}
 
       {isFailed && (
         <span role="alert" className="mr-1 mt-1 text-xs text-red-500">
-            Échec de l&apos;envoi.{' '}
-            <button
+          Failed to send.{' '}
+          <button
             type="button"
             onClick={() => onRetry(message.id, message.body)}
             className="font-medium underline hover:text-red-600"
           >
-            Réessayer
+            Retry
           </button>
         </span>
       )}

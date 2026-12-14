@@ -51,7 +51,7 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Messagerie – leboncoin</title>
+        <title>Messages – leboncoin</title>
       </Head>
 
       <main className="flex h-screen bg-white">
@@ -83,7 +83,7 @@ export default function Home() {
             <ConversationView conversationId={selectedId} onBack={() => setSelectedId(null)} />
           ) : (
             <div className="flex h-full items-center justify-center text-gray-400">
-              Sélectionnez une conversation
+              Select a conversation
             </div>
           )}
         </section>

@@ -12,22 +12,22 @@ export function ConversationList({ selectedId, onSelect }: ConversationListProps
   const { data: conversations, isLoading, isError, refetch } = useConversations(loggedUserId)
 
   if (isLoading) {
-    return <p className="p-4 text-gray-500">Chargement des conversations…</p>
+    return <p className="p-4 text-gray-500">Loading conversations…</p>
   }
 
   if (isError && !conversations) {
     return (
       <div className="p-4">
-        <p className="text-red-600">Impossible de charger les conversations.</p>
+        <p className="text-red-600">Unable to load conversations.</p>
         <button type="button" onClick={() => refetch()} className="mt-2 text-brand underline">
-          Réessayer
+          Retry
         </button>
       </div>
     )
   }
 
   if (!conversations || conversations.length === 0) {
-    return <p className="p-4 text-gray-500">Aucune conversation.</p>
+    return <p className="p-4 text-gray-500">No conversation yet.</p>
   }
 
   return (
